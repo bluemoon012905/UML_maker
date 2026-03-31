@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plaintext UML Interpreter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Static Browser App</p>
+          <h1>Plaintext UML Interpreter</h1>
+          <p class="hero-copy">
+            Write a compact UML-like text format and render class diagrams instantly.
+            Everything runs client-side, so the app can be hosted on any static site host.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="load-example" class="secondary">Load Example</button>
+          <button id="download-svg" class="secondary">Download SVG</button>
+          <button id="copy-text">Copy Source</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel editor-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Input</p>
+              <h2>plaintext.uml</h2>
+            </div>
+            <span class="status-pill" id="parse-status">Ready</span>
+          </div>
+          <textarea
+            id="uml-input"
+            spellcheck="false"
+            aria-label="Plaintext UML input"
+          ></textarea>
+          <div class="panel-footer">
+            <p>
+              Supported: <code>class</code>, indented fields/methods, <code>extends</code>,
+              relations, and <code>note</code>.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">Preview</p>
+              <h2>Rendered Diagram</h2>
+            </div>
+          </div>
+          <div class="diagram-meta">
+            <span id="entity-count">0 classes</span>
+            <span id="relation-count">0 relationships</span>
+          </div>
+          <div id="diagram-frame" class="diagram-frame">
+            <svg
+              id="diagram"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="UML diagram preview"
+            ></svg>
+          </div>
+          <pre id="error-box" class="error-box" hidden></pre>
+        </section>
+      </main>
+
+      <section class="panel reference-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-label">Reference</p>
+            <h2>Syntax Cheatsheet</h2>
+          </div>
+        </div>
+        <div class="reference-grid">
+          <article>
+            <h3>Classes</h3>
+            <code>class User</code>
+            <code>class Admin extends User</code>
+          </article>
+          <article>
+            <h3>Members</h3>
+            <code>  +id: UUID</code>
+            <code>  +login(email: string): bool</code>
+          </article>
+          <article>
+            <h3>Relations</h3>
+            <code>User -- Session : uses</code>
+            <code>Admin *-- Role : owns</code>
+            <code>Team o-- User : contains</code>
+          </article>
+          <article>
+            <h3>Notes</h3>
+            <code>note Auth: Access tokens expire after 15m</code>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
